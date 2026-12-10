@@ -71,8 +71,11 @@ void main() {
   vec2 d = (uv - moon) * vec2(ar, 1.0);
   float md = length(d);
   float moonVis = smoothstep(18.6, 20.2, uHour) * (1.0 - smoothstep(29.6, 31.0, uHour));
-  col += vec3(0.98, 0.95, 0.88) * smoothstep(0.026, 0.02, md) * moonVis * 0.95;
-  col += vec3(0.70, 0.68, 0.90) * exp(-md * 8.0) * 0.30 * moonVis;
+  // on tall phone screens text runs edge to edge, so the moon is smaller and fainter there
+  float portrait = 1.0 - smoothstep(0.8, 1.1, ar);
+  float mr = mix(0.026, 0.017, portrait);
+  col += vec3(0.98, 0.95, 0.88) * smoothstep(mr, mr * 0.77, md) * moonVis * mix(0.95, 0.4, portrait);
+  col += vec3(0.70, 0.68, 0.90) * exp(-md * 8.0) * mix(0.30, 0.16, portrait) * moonVis;
 
   // ground: a soft dark band so the corner clock always sits on dark land
   col = mix(col, vec3(0.02, 0.025, 0.05), smoothstep(0.16, 0.02, uv.y) * 0.92);
@@ -195,11 +198,11 @@ function dockClock() {
     return;
   }
 
-  // --gutter is a clamp(), so read its used value from a probe instead of parsing the text
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:var(--gutter);height:0';
-  document.body.appendChild(probe);
-  const gutter = () => probe.getBoundingClientRect().width || 24;
+  // --edge and --gutter are clamp()/max() expressions, so read their used values from probes
+  const probe = (cls: string) => { const el = document.createElement('div'); el.className = cls; document.body.appendChild(el); return el; };
+  const edgeEl = probe('edge-probe'), gutterEl = probe('gutter-probe');
+  const edge = () => edgeEl.getBoundingClientRect().width || 24;
+  const gutter = () => gutterEl.getBoundingClientRect().width || 24;
   const dialPx = () => (isMobile() ? 48 : 64);
   const place = () => {
     const r = slot.getBoundingClientRect();
@@ -213,13 +216,17 @@ function dockClock() {
       end: () => `+=${hero.offsetHeight - innerHeight}`,
       scrub: 0.6,
       invalidateOnRefresh: true,
-      onUpdate: (st) => dock.classList.toggle('is-docked', st.progress > 0.96),
+      onUpdate: (st) => {
+        const done = st.progress > 0.96;
+        dock.classList.toggle('is-docked', done);
+        clock.classList.toggle('is-front', done);
+      },
     },
   });
   tl.fromTo(clock,
     { x: () => place().left, y: () => place().top, scale: 1 },
     {
-      x: () => gutter(),
+      x: () => edge(),
       y: () => innerHeight - gutter() - dialPx() - (isMobile() ? 16 : 0),
       scale: () => dialPx() / place().width,
       ease: 'none',
@@ -229,7 +236,7 @@ function dockClock() {
   ScrollTrigger.addEventListener('refresh', () => {
     const p = tl.scrollTrigger?.progress ?? 0;
     const r = place();
-    gsap.set(clock, { x: gsap.utils.interpolate(r.left, gutter(), p), y: gsap.utils.interpolate(r.top, innerHeight - gutter() - dialPx() - (isMobile() ? 16 : 0), p), scale: gsap.utils.interpolate(1, dialPx() / r.width, p) });
+    gsap.set(clock, { x: gsap.utils.interpolate(r.left, edge(), p), y: gsap.utils.interpolate(r.top, innerHeight - gutter() - dialPx() - (isMobile() ? 16 : 0), p), scale: gsap.utils.interpolate(1, dialPx() / r.width, p) });
   });
 }
 

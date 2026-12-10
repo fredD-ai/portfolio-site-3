@@ -33,6 +33,8 @@
   --gutter: clamp(1.1rem, 0.6rem + 1.8vw, 2.75rem);
   --cols: 12;
   --page: 90rem;
+  /* the page edge: the gutter on small screens, the content column's edge on wide ones (resolves where used) */
+  --edge: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
 
   /* Shape: 4px on surfaces and inputs; buttons and tags are pills (DESIGN.md) */
   --radius: 4px;

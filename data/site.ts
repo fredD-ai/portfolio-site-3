@@ -117,6 +117,10 @@ export type Project = {
   result: string;
   tools: string[];
   seed: number;
+  /** what Fred did, where others built part of the system */
+  role?: string;
+  /** an example night of this system running, shown in the case sheet */
+  night: { time: string; text: string }[];
   placeholder?: boolean;
 };
 
@@ -138,6 +142,13 @@ export const work = {
       result: 'One client at a time, no missed bookings during the move, and every account visible on one screen.',
       tools: ['Supabase', 'Next.js', 'n8n', 'GoHighLevel API'],
       seed: 2.4,
+      role: "The dashboard's core was built by the agency's founder. I built the move onto it, one client at a time, and I run it day to day.",
+      night: [
+        { time: '10:30 PM', text: 'Readiness check on the next account' },
+        { time: '11:10 PM', text: 'Calendars mirrored, no open slot missing' },
+        { time: '11:40 PM', text: 'Account flipped, first booking lands on the new side' },
+        { time: 'Day 2', text: 'Watch closes, account signed off' },
+      ],
     },
     {
       slug: 'calendar-sync',
@@ -152,6 +163,11 @@ export const work = {
       result: 'Both calendars agree, moves and cancellations flow both ways, and problems show up before the clinic notices.',
       tools: ['Google Calendar API', 'Supabase', 'TypeScript'],
       seed: 5.1,
+      night: [
+        { time: '1:48 AM', text: 'Patient moves her appointment online' },
+        { time: '1:48 AM', text: "Clinic's Google Calendar updated, audit row written" },
+        { time: '4:00 AM', text: 'Drift check across every calendar, nothing to repair' },
+      ],
     },
     {
       slug: 'monitoring',
@@ -165,6 +181,12 @@ export const work = {
       result: 'Issues get caught the same day instead of the same week, and the team knows exactly which account is broken.',
       tools: ['n8n', 'Make', 'Slack', 'Supabase'],
       seed: 8.7,
+      night: [
+        { time: '1:00 AM', text: 'Sweep across every account' },
+        { time: '1:02 AM', text: 'One lead form silent since 9 PM' },
+        { time: '1:02 AM', text: 'Posted to Slack once, not every hour' },
+        { time: '8:05 AM', text: 'Fixed before the clinic opens' },
+      ],
     },
   ],
 };

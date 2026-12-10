@@ -104,3 +104,9 @@ A generic model would land on: a centered hero over a gradient, three service ca
 - The hero sub line is not part of the intro reveal: it is the largest text on the first screen and paints under the loader, which keeps phone LCP near 1 s.
 - Desktop FPS in the headless pass is measured on a software GPU (about 11 fps); the throttled phone pass holds about 60 fps. Real desktop hardware has not been measured.
 - The 404 page keeps a still sky (no idle motion) on purpose: it is a dead end, not the story.
+
+## Polish pass (2026-12-11, after "can you improve it")
+- Case sheets: a "My part" line where others built part of the system (the agency dashboard's core is the founder's; Fred built the move and runs it), and "A typical night" log per project so the work ties back to the clock.
+- Hero: pin shortened (150svh desktop, 130svh phone). The clock flies behind the copy and only comes to the front once docked.
+- Wide screens: the frame and the clock chip align to the content column (--edge) instead of the window edge.
+- Phones: balanced headline wraps, shorter chapters, a smaller and fainter moon so it never sits bright behind body text.

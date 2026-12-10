@@ -75,11 +75,26 @@ const CaseSheet: React.FC<Props> = ({ active, onClose, onOpen }) => {
             <p className="sheet__figure"><b>{p.figure}</b> {p.figureLabel}</p>
             <h2 id="sheet-title" className="sheet__title">{p.title}</h2>
             <p className="sheet__client">{p.client}</p>
+            {p.role && (
+              <p className="sheet__role"><b>My part</b> {p.role}</p>
+            )}
             <dl className="sheet__grid">
               <div><dt>The problem</dt><dd>{p.problem}</dd></div>
               <div><dt>What I built</dt><dd>{p.built}</dd></div>
               <div><dt>The result</dt><dd>{p.result}</dd></div>
             </dl>
+            <div className="sheet__night">
+              <p className="sheet__night-h">A typical night</p>
+              <ol className="log sheet__log">
+                {p.night.map((l, i) => (
+                  <li key={i} className="is-done">
+                    <span className="log__time">{l.time}</span>
+                    <span className="log__text">{l.text}</span>
+                    <span className="log__check" aria-hidden="true">✓</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
             <ul className="tags" aria-label="Tools">
               {p.tools.map((t) => <li key={t}>{t}</li>)}
             </ul>
