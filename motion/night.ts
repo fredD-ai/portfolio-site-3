@@ -195,7 +195,11 @@ function dockClock() {
     return;
   }
 
-  const gutter = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 24;
+  // --gutter is a clamp(), so read its used value from a probe instead of parsing the text
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:var(--gutter);height:0';
+  document.body.appendChild(probe);
+  const gutter = () => probe.getBoundingClientRect().width || 24;
   const dialPx = () => (isMobile() ? 48 : 64);
   const place = () => {
     const r = slot.getBoundingClientRect();
@@ -209,7 +213,7 @@ function dockClock() {
       end: () => `+=${hero.offsetHeight - innerHeight}`,
       scrub: 0.6,
       invalidateOnRefresh: true,
-      onUpdate: (st) => dock.classList.toggle('is-docked', st.progress > 0.82),
+      onUpdate: (st) => dock.classList.toggle('is-docked', st.progress > 0.96),
     },
   });
   tl.fromTo(clock,
