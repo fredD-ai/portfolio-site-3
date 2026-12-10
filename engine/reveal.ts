@@ -9,6 +9,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { ease, prefersReducedMotion } from './env';
+import { isLate } from './loader';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -73,13 +74,26 @@ function blockTween(el: HTMLElement, paused: boolean) {
 export function initReveals(root: ParentNode = document) {
   const intro = gsap.timeline({ paused: true });
   if (prefersReducedMotion()) return intro;
+  // Motion code arrived after the CSS fallback showed everything: keep the page as the visitor
+  // already sees it rather than hiding text to animate it in again.
+  if (isLate()) {
+    document.documentElement.classList.add('is-late');
+    root.querySelectorAll<HTMLElement>('[data-split], [data-reveal]').forEach((el) => gsap.set(el, { visibility: 'visible' }));
+    return intro;
+  }
 
-  root.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+  // Phones skip the loader and paint the hero at once (styles/engine.css), so intro elements are
+  // already on screen there: animating them in again would flash them away and back.
+  const introShown = matchMedia('(max-width: 767px)').matches;
+  root.querySelectorAll<HTMLElement>('[data-split], [data-reveal]').forEach((el) => {
+    if (introShown && el.hasAttribute('data-intro')) gsap.set(el, { visibility: 'visible' });
+  });
+  root.querySelectorAll<HTMLElement>(introShown ? '[data-split]:not([data-intro])' : '[data-split]').forEach((el) => {
     const isIntro = el.hasAttribute('data-intro');
     const play = splitTween(el, isIntro);
     if (isIntro) intro.add(play, 0);
   });
-  root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+  root.querySelectorAll<HTMLElement>(introShown ? '[data-reveal]:not([data-intro])' : '[data-reveal]').forEach((el) => {
     const isIntro = el.hasAttribute('data-intro');
     const t = blockTween(el, isIntro);
     if (isIntro) intro.add(() => t.play(), 0);

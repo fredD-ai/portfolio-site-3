@@ -66,6 +66,21 @@ html.lenis, html.lenis body { height: auto; }
 /* Loader skeleton (look in site.css) */
 #loader { position: fixed; inset: 0; z-index: var(--z-loader); background: var(--c-bg); color: var(--c-fg); clip-path: inset(0% 0% 0% 0%); }
 html:not(.js) #loader, #loader[hidden] { display: none; }
+/* Safety net for slow networks: if the motion code has not taken over by 2.2 s (LATE_MS in
+   engine/loader.ts), the loader wipes itself away and every gated text becomes visible.
+   When the code is on time it finishes first and these do nothing visible. */
+html.motion #loader { animation: loader-fallback 0.6s cubic-bezier(0.7, 0, 0.3, 1) 2.2s forwards; }
+html.js:not(.motion) #loader { animation: loader-fallback-still 0s 2.2s forwards; }
+@keyframes loader-fallback { to { clip-path: inset(0% 0% 100% 0%); visibility: hidden; } }
+@keyframes loader-fallback-still { to { visibility: hidden; } }
+.motion [data-split], .motion [data-reveal] { animation: reveal-fallback 0.01s linear 2.4s forwards; }
+@keyframes reveal-fallback { to { visibility: visible; } }
+/* Phones: no loader, the hero is on the first paint (its headline is the LCP). Keep the
+   max-width in sync with engine/reveal.ts. */
+@media (max-width: 767px) {
+  #loader { display: none; }
+  .motion [data-intro] { visibility: visible; animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

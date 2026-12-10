@@ -11,8 +11,12 @@ let exit: ((root: HTMLElement) => gsap.core.Timeline) | null = null;
 /** Replace the exit choreography (the loader → hero handoff). Return a timeline. */
 export const setLoaderExit = (fn: (root: HTMLElement) => gsap.core.Timeline) => { exit = fn; };
 
-const MIN = 0.8; // seconds: long enough to read as a designed moment
-const MAX = 2.2; // seconds: a longer loader is a usability problem
+const MIN = 0.8; // seconds since navigation: long enough to read as a designed moment
+const MAX = 2.2; // seconds since navigation: a longer loader is a usability problem
+/** After this many ms the CSS fallback (styles/engine.css) has already wiped the loader and shown
+ *  every text, because the motion code arrived late (slow network). Keep in sync with the CSS. */
+export const LATE_MS = 2200;
+export const isLate = () => performance.now() > LATE_MS;
 
 function criticalAssets(): Promise<unknown>[] {
   const imgs = [...document.querySelectorAll<HTMLImageElement>('img[data-critical], [data-intro] img, [data-gl-instant] img')];
@@ -22,6 +26,9 @@ function criticalAssets(): Promise<unknown>[] {
 export async function runLoader(): Promise<void> {
   const root = document.getElementById('loader');
   if (!root) return;
+  // Phones have no loader (CSS hides it), and on a slow network the CSS fallback already took it
+  // away. Either way, do not bring the theatre back.
+  if (isLate() || getComputedStyle(root).display === 'none') return finish(root);
   if (prefersReducedMotion()) {
     await Promise.race([Promise.all(criticalAssets()), wait(MAX)]);
     await gsap.to(root, { autoAlpha: 0, duration: 0.3 });
@@ -34,7 +41,7 @@ export async function runLoader(): Promise<void> {
   const shown = { v: 0 };
   const target = { v: 0 };
   tasks.forEach((t) => t.then(() => { done++; target.v = (done / tasks.length) * 100; }));
-  const start = performance.now();
+  const start = 0; // count from navigation, not from when this code arrived
 
   await new Promise<void>((resolve) => {
     const tick = () => {

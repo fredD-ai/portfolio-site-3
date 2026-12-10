@@ -110,3 +110,4 @@ A generic model would land on: a centered hero over a gradient, three service ca
 - Hero: pin shortened (150svh desktop, 130svh phone). The clock flies behind the copy and only comes to the front once docked.
 - Wide screens: the frame and the clock chip align to the content column (--edge) instead of the window edge.
 - Phones: balanced headline wraps, shorter chapters, a smaller and fainter moon so it never sits bright behind body text.
+- Loading: phones have no loader; the hero (headline is the LCP) is on the first paint, measured 1.27 s on a throttled phone (was a 6 to 7 s loader wait). Desktop keeps the 6 PM loader, counted from navigation, with a CSS safety net that wipes it and shows all text at 2.2 s if the motion code is late.

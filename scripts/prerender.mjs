@@ -7,7 +7,13 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 
 const root = process.cwd();
-const server = await createServer({ root, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+const server = await createServer({
+  root,
+  server: { middlewareMode: true },
+  appType: 'custom',
+  logLevel: 'error',
+  optimizeDeps: { noDiscovery: true, include: [] }, // no dependency scan: it races server.close()
+});
 try {
   const { default: App } = await server.ssrLoadModule('/App.tsx');
   const html = renderToString(React.createElement(App));
