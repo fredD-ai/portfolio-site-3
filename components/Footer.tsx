@@ -1,20 +1,32 @@
-import React from 'react';
-import { scrollToSection } from './scroll';
+import React, { useEffect, useState } from 'react';
+import { footer, site } from '../data/site';
 
+// The morning: a paper finale with the real Manila time (the one clock on the site that is real).
 const Footer: React.FC = () => {
+  const [manila, setManila] = useState('');
+  useEffect(() => {
+    const tick = () => setManila(new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila' }).format(new Date()));
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <footer className="px-6 py-10 border-t border-line">
-      <div className="max-w-page mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="text-sm text-muted">
-          &copy; {new Date().getFullYear()} Fred D. Automation specialist, Philippines.
-        </div>
-        <nav className="flex flex-wrap gap-6 text-sm">
-          <a href="#services" onClick={(e) => scrollToSection(e, 'services')} className="text-muted hover:text-ink transition-colors">Services</a>
-          <a href="#work" onClick={(e) => scrollToSection(e, 'work')} className="text-muted hover:text-ink transition-colors">Work</a>
-          <a href="#process" onClick={(e) => scrollToSection(e, 'process')} className="text-muted hover:text-ink transition-colors">Process</a>
-          <a href="mailto:fredcheenee19@gmail.com" className="text-muted hover:text-ink transition-colors">Email</a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-ink transition-colors">LinkedIn</a>
-        </nav>
+    <footer className="footer" data-hour="33.3">
+      <p className="footer__big" data-split="lines">{footer.big}</p>
+      <p className="footer__manila">{manila ? footer.manila(manila) : 'Morning in Manila.'}</p>
+      <ul className="footer__links">
+        {footer.links.map((l) => (
+          <li key={l.label}>
+            <a className="roll" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+              <span>{l.label}</span><span aria-hidden="true">{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="footer__small">
+        <p>{footer.small} &copy; 2026. <a className="link" href={site.url}>fredimate.com</a></p>
+        <p>{footer.colophon}</p>
       </div>
     </footer>
   );

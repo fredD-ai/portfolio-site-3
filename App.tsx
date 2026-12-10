@@ -1,33 +1,43 @@
-import React from 'react';
-import Navbar from './components/Navbar';
+import React, { useEffect, useState } from 'react';
+import Frame from './components/Frame';
+import Clock from './components/Clock';
 import Hero from './components/Hero';
-import Stats from './components/Stats';
-import Tools from './components/Tools';
-import Services from './components/Services';
+import Night from './components/Night';
 import Work from './components/Work';
-import Process from './components/Process';
+import CaseSheet from './components/CaseSheet';
+import Worth from './components/Worth';
 import About from './components/About';
-import Reviews from './components/Reviews';
-import CTA from './components/CTA';
+import Task from './components/Task';
 import Footer from './components/Footer';
+import type { Project } from './data/site';
 
 const App: React.FC = () => {
+  const [active, setActive] = useState<{ project: Project; from: HTMLElement | null } | null>(null);
+
+  useEffect(() => {
+    // The motion engine boots after React has committed the DOM. Lazy so the server render stays pure.
+    let cancelled = false;
+    import('./motion/setup').then(({ start }) => { if (!cancelled) start(); });
+    return () => { cancelled = true; };
+  }, []);
+
   return (
-    <div className="min-h-screen w-full bg-base text-ink font-sans">
-      <Navbar />
-      <main>
+    <>
+      <Frame />
+      <Clock />
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Stats />
-        <Tools />
-        <Services />
-        <Work />
-        <Process />
+        <Night />
+        <Work onOpen={(project, from) => setActive({ project, from })} />
+        <Worth />
         <About />
-        <Reviews />
-        <CTA />
+        <div className="morning" data-morning>
+          <Task />
+          <Footer />
+        </div>
       </main>
-      <Footer />
-    </div>
+      <CaseSheet active={active} onClose={() => setActive(null)} onOpen={(project, from) => setActive({ project, from })} />
+    </>
   );
 };
 

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3:00 AM. Nothing here | Fred D.</title>
+    <meta name="description" content="There is nothing at this address. The automations are still running. Head back to fredimate.com." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/cabinet-grotesk-800-normal-c29ab712.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: 'Cabinet Grotesk'; font-weight: 800; font-display: swap; src: url('/fonts/cabinet-grotesk-800-normal-c29ab712.woff2') format('woff2'); }
+      @font-face { font-family: 'Switzer'; font-weight: 400; font-display: swap; src: url('/fonts/switzer-400-normal-4ee6034a.woff2') format('woff2'); }
+      @font-face { font-family: 'Switzer'; font-weight: 600; font-display: swap; src: url('/fonts/switzer-600-normal-31dcf3e4.woff2') format('woff2'); }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; }
+      html { background: #0a0d18; color: #f3efe6; }
+      body {
+        min-height: 100dvh; display: grid; align-content: center; gap: 1.2rem;
+        padding: clamp(1.1rem, 0.6rem + 1.8vw, 2.75rem);
+        font-family: 'Switzer', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.5;
+        background: linear-gradient(180deg, #06091a 0%, #0c1024 60%, #141a35 100%) fixed;
+      }
+      .stamp { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(3.4rem, 1rem + 9vw, 10rem); line-height: 0.9; letter-spacing: -0.04em; margin-left: -0.04em; font-variant-numeric: tabular-nums; }
+      h1 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.02; letter-spacing: -0.025em; max-width: 18ch; }
+      p { color: #a6abbd; max-width: 40ch; }
+      a.btn {
+        display: inline-flex; align-items: center; width: max-content; margin-top: 0.6rem; padding: 1em 1.7em; border-radius: 999px;
+        background: #ffb547; color: #1a1203; font-weight: 600; text-decoration: none; transition: background 0.3s;
+      }
+      a.btn { gap: 0.6em; }
+      a.btn span { display: inline-block; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+      a.btn:hover, a.btn:focus-visible { background: #f3efe6; outline: none; }
+      a.btn:hover span, a.btn:focus-visible span { translate: -4px 0; }
+      @media (prefers-reduced-motion: reduce) { a.btn span { transition: none; } }
+      a.btn:focus-visible { box-shadow: 0 0 0 3px #0a0d18, 0 0 0 5px #ffb547; }
+      .stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(1px 1px at 12% 18%, #f3efe6 50%, transparent 55%), radial-gradient(1px 1px at 78% 32%, #f3efe6 50%, transparent 55%), radial-gradient(1.5px 1.5px at 55% 12%, #f3efe6 50%, transparent 55%), radial-gradient(1px 1px at 32% 62%, #f3efe6 50%, transparent 55%), radial-gradient(1px 1px at 88% 70%, #f3efe6 50%, transparent 55%), radial-gradient(1.5px 1.5px at 64% 48%, #f3efe6 50%, transparent 55%); opacity: 0.6; }
+      .lamp { color: #ffb547; }
+    </style>
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <p class="stamp">3:00 AM</p>
+    <h1>Nothing at this address.</h1>
+    <p>The automations are still running, though. Head back and start the night from the top.</p>
+    <a class="btn" href="/"><span aria-hidden="true">←</span>Back to fredimate.com</a>
+    <p><small class="lamp">404</small></p>
+  </body>
+</html>

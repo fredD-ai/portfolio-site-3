@@ -1,107 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fred D. | Automation systems for service businesses and agencies</title>
-    <meta name="description" content="Fred builds the lead capture, CRM, booking and AI automation that runs service businesses and agencies in the background. n8n, Make, GoHighLevel and custom code." />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Fred D. | Automations that run while you sleep</title>
+    <meta name="description" content="Fred builds and runs the automation behind service businesses and agencies: lead capture, booking, follow-up texts, calendar sync and AI assistants." />
+    <link rel="canonical" href="https://www.fredimate.com/" />
+    <meta name="theme-color" content="#0a0d18" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fredimate" />
+    <meta property="og:title" content="Fred D. | Automations that run while you sleep" />
+    <meta property="og:description" content="Lead capture, booking, follow-up texts, calendar sync and AI assistants for service businesses and agencies. Built once, watched every night." />
+    <meta property="og:url" content="https://www.fredimate.com/" />
+    <meta property="og:image" content="https://www.fredimate.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="I build automations that run while you sleep. A clock reading 6:00 PM against a dusk sky." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fred D. | Automations that run while you sleep" />
+    <meta name="twitter:description" content="Lead capture, booking, follow-up texts, calendar sync and AI assistants for service businesses and agencies. Built once, watched every night." />
+    <meta name="twitter:image" content="https://www.fredimate.com/og.jpg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/cabinet-grotesk-800-normal-c29ab712.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-400-normal-4ee6034a.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-            },
-            colors: {
-              base: 'var(--bg-base)',
-              paper: 'var(--bg-base)',
-              surface: 'var(--bg-surface)',
-              line: 'var(--line)',
-              ink: 'var(--ink)',
-              muted: 'var(--muted)',
-              accent: 'var(--accent)',
-              'accent-soft': 'var(--accent-soft)',
-              'accent-ink': 'var(--accent-ink)',
-            },
-            maxWidth: {
-              page: '72rem',
-            },
-          },
-        },
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fred D.",
+        "alternateName": "fredimate",
+        "jobTitle": "Automation specialist",
+        "url": "https://www.fredimate.com/",
+        "email": "mailto:fredcheenee19@gmail.com",
+        "address": { "@type": "PostalAddress", "addressCountry": "PH" },
+        "knowsAbout": ["n8n", "Make", "GoHighLevel", "Supabase", "Next.js", "Telnyx", "Google Calendar API", "AI assistants"],
+        "description": "Fred builds and runs the automation behind service businesses and agencies: lead capture, booking, calendar sync, follow-up texts, AI assistants and monitoring."
       }
     </script>
-    <style>
-      :root {
-        --bg-base: #f7f8f6;
-        --bg-surface: #ffffff;
-        --line: #e1e5df;
-        --ink: #141815;
-        --muted: #5d655f;
-        --accent: #1f7a4d;
-        --accent-soft: #e3f1e9;
-        --accent-ink: #ffffff;
-      }
-      .dark {
-        --bg-base: #0f1210;
-        --bg-surface: #161a17;
-        --line: #262c28;
-        --ink: #f1f3ef;
-        --muted: #9aa39d;
-        --accent: #4cc48a;
-        --accent-soft: #163424;
-        --accent-ink: #0f1210;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-      }
-
-      body {
-        background-color: var(--bg-base);
-        color: var(--ink);
-        overflow-x: hidden;
-        width: 100%;
-        min-height: 100vh;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a:focus-visible, button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
-
-      ::selection {
-        background: var(--accent);
-        color: var(--accent-ink);
-      }
-    </style>
-    <script>
-      if (localStorage.theme === 'dark') {
-        document.documentElement.classList.add('dark')
-      }
-    </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
-  }
-}
-</script>
-</head>
+  </head>
   <body>
-    <div id="root"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="gl" aria-hidden="true"></div>
+    <div id="loader" role="status" aria-label="Loading">
+      <div class="loader__inner">
+        <span class="loader__brand" data-loader-out>fredimate</span>
+        <span class="loader__count" data-loader-out data-loader-count>5:00 PM</span>
+        <div class="loader__bar" data-loader-bar></div>
+      </div>
+    </div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>

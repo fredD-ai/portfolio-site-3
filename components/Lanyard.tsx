@@ -37,7 +37,7 @@ const CORNER_WORLD = (CORNER / TEX_W) * CARD_W;
 const BLACK = '#111111';
 const WHITE = '#ffffff';
 const LINE = '#d9d9d9';
-const FONT = 'Inter, system-ui, sans-serif';
+const FONT = 'Switzer, system-ui, sans-serif';
 
 type JointBody = RapierRigidBody & { lerped?: THREE.Vector3 };
 

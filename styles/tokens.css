@@ -1,0 +1,52 @@
+/* DESIGN TOKENS: the night. Names are the contract the engine CSS uses. */
+:root {
+  /* Color, named by role */
+  --c-bg: #0a0d18;             /* night */
+  --c-fg: #f3efe6;             /* lamplight paper */
+  --c-muted: #a6abbd;
+  --c-line: rgb(243 239 230 / 0.14);
+  --c-line-strong: rgb(243 239 230 / 0.32);
+  --c-accent: #ffb547;         /* sodium lamp */
+  --c-accent-ink: #1a1203;
+  --c-paper: #f4efe6;          /* morning */
+  --c-paper-ink: #141729;
+  --c-paper-muted: #5c6070;
+  --c-paper-line: rgb(20 23 41 / 0.16);
+  --c-curtain: #10142a;
+  --c-sheet: #0e1222;
+
+  /* Type */
+  --f-display: 'Cabinet Grotesk', 'Switzer', system-ui, sans-serif;
+  --f-body: 'Switzer', system-ui, -apple-system, sans-serif;
+
+  /* Fluid scale (375 → 1440) */
+  --t-mega: clamp(3.4rem, 1rem + 9vw, 10rem);
+  --t-xl: clamp(2.4rem, 1.2rem + 4.6vw, 5.6rem);
+  --t-l: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --t-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
+
+  /* Space */
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1.1rem, 0.6rem + 1.8vw, 2.75rem);
+  --cols: 12;
+  --page: 90rem;
+
+  /* Shape: 4px on surfaces and inputs; buttons and tags are pills (DESIGN.md) */
+  --radius: 4px;
+  --pill: 999px;
+
+  /* Layers */
+  --z-gl: 0;
+  --z-content: 1;
+  --z-clock: 40;
+  --z-header: 50;
+  --z-sheet: 60;
+  --z-curtain: 90;
+  --z-loader: 100;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
