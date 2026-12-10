@@ -34,7 +34,8 @@ export function glSupported() {
 
 export function initGL() {
   if (renderer || !glSupported()) return;
-  renderer = new Renderer({ dpr: Math.min(devicePixelRatio, 1.5), alpha: true, antialias: false, premultipliedAlpha: true });
+  // the sky is a soft gradient: phones draw it at 1x, desktops at up to 1.5x
+  renderer = new Renderer({ dpr: Math.min(devicePixelRatio, matchMedia('(max-width: 767px)').matches ? 1 : 1.5), alpha: true, antialias: false, premultipliedAlpha: true });
   const gl = renderer.gl;
   gl.canvas.classList.add('gl-canvas');
   gl.canvas.setAttribute('aria-hidden', 'true');
